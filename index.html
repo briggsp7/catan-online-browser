@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catan Online - Multiplayer Browser Game</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <section id="lobby" class="panel">
+        <h1>Catan Online</h1>
+        <p>Multiplayer browser game (2-4 players)</p>
+        <label>Display Name <input id="nameInput" maxlength="18" placeholder="Player name" /></label>
+        <div class="row">
+          <button id="quickJoinBtn">Quick Join Public</button>
+          <button id="createPublicBtn">Create Public Room</button>
+          <button id="createPrivateBtn">Create Private Room</button>
+        </div>
+        <div class="row">
+          <input id="roomCodeInput" maxlength="5" placeholder="Room code" />
+          <button id="joinRoomBtn">Join Room</button>
+        </div>
+        <p id="lobbyStatus"></p>
+      </section>
+
+      <section id="game" class="hidden">
+        <header class="topbar panel">
+          <div>
+            <strong>Room:</strong> <span id="roomCode"></span>
+          </div>
+          <div>
+            <strong>Turn:</strong> <span id="turnLabel">-</span>
+          </div>
+          <div>
+            <strong>Timer:</strong> <span id="turnTimer">180</span>s
+          </div>
+          <div id="networkWait" class="hidden">Syncing...</div>
+        </header>
+
+        <main class="layout">
+          <section class="board panel">
+            <svg id="boardSvg" viewBox="-420 -360 840 720" aria-label="Catan board"></svg>
+            <div class="build-actions">
+              <button data-mode="road">Build Road</button>
+              <button data-mode="settlement">Build Settlement</button>
+              <button data-mode="city">Build City</button>
+              <button id="rollDiceBtn">Roll Dice</button>
+              <button id="buyDevBtn">Buy Dev Card</button>
+              <button id="endTurnBtn">End Turn</button>
+            </div>
+            <div id="diceResult">Dice: -</div>
+          </section>
+
+          <aside class="side">
+            <section class="panel" id="playersPanel">
+              <h3>Players</h3>
+              <ul id="playersList"></ul>
+            </section>
+
+            <section class="panel" id="resourcesPanel">
+              <h3>Your Resources</h3>
+              <div id="resourceList"></div>
+            </section>
+
+            <section class="panel" id="tradePanel">
+              <h3>Trade</h3>
+              <div class="trade-row">
+                <select id="bankGive"></select>
+                <span>for</span>
+                <select id="bankReceive"></select>
+                <button id="bankTradeBtn">Bank Trade</button>
+              </div>
+              <hr />
+              <div>
+                <label>Target
+                  <select id="tradeTarget"></select>
+                </label>
+              </div>
+              <div class="trade-grid" id="tradeGrid"></div>
+              <div class="row">
+                <button id="sendTradeBtn">Send Trade Offer</button>
+                <button id="acceptTradeBtn">Accept</button>
+                <button id="rejectTradeBtn">Reject</button>
+              </div>
+            </section>
+
+            <section class="panel" id="devPanel">
+              <h3>Development Cards</h3>
+              <div id="devCards"></div>
+              <div class="row">
+                <button data-dev="knight" class="playDevBtn">Play Knight</button>
+                <button data-dev="roadBuilding" class="playDevBtn">Play Road Building</button>
+              </div>
+              <div class="row">
+                <button data-dev="yearOfPlenty" class="playDevBtn">Play Year of Plenty</button>
+                <button data-dev="monopoly" class="playDevBtn">Play Monopoly</button>
+              </div>
+            </section>
+
+            <section class="panel" id="chatPanel">
+              <h3>Chat</h3>
+              <div id="chatLog"></div>
+              <div class="row">
+                <input id="chatInput" placeholder="Message" maxlength="200" />
+                <button id="sendChatBtn">Send</button>
+              </div>
+              <div class="row">
+                <button class="emoteBtn" data-emote="👍">👍</button>
+                <button class="emoteBtn" data-emote="🔥">🔥</button>
+                <button class="emoteBtn" data-emote="😬">😬</button>
+              </div>
+            </section>
+          </aside>
+        </main>
+      </section>
+    </div>
+
+    <script src="/config.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

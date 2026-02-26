@@ -1,0 +1,108 @@
+:root {
+  --bg: #f3efe6;
+  --panel: #fff9ef;
+  --ink: #202020;
+  --accent: #0d5f54;
+  --warn: #b4472c;
+  --wood: #2a6f3f;
+  --brick: #b3402e;
+  --sheep: #90b83f;
+  --wheat: #d8b03f;
+  --ore: #7a7d85;
+  --desert: #d6c08f;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Avenir Next", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top, #fff8e8, #e8dfcd 70%);
+}
+
+#app { max-width: 1400px; margin: 0 auto; padding: 12px; }
+.panel {
+  background: var(--panel);
+  border: 2px solid #ccb78f;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+.hidden { display: none !important; }
+.row { display: flex; gap: 8px; margin: 6px 0; align-items: center; }
+input, select, button {
+  font: inherit;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #b59f75;
+}
+button {
+  background: #f5e4b8;
+  cursor: pointer;
+}
+button:hover { filter: brightness(0.96); }
+
+.topbar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+}
+.board { min-height: 700px; }
+#boardSvg { width: 100%; height: 620px; display: block; }
+.side { display: grid; gap: 10px; align-content: start; }
+#playersList { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+#resourceList, #devCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+#chatLog {
+  max-height: 150px;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 6px;
+  font-size: 0.92rem;
+}
+.trade-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 4px;
+  margin: 6px 0;
+}
+.trade-grid input { width: 100%; }
+
+.tile { stroke: #5f4b2f; stroke-width: 2; }
+.tile.wood { fill: #5ca86b; }
+.tile.brick { fill: #d17858; }
+.tile.sheep { fill: #b7d67c; }
+.tile.wheat { fill: #eed67f; }
+.tile.ore { fill: #a9acb4; }
+.tile.desert { fill: #dbc79a; }
+.number-token {
+  fill: #fff;
+  stroke: #333;
+  stroke-width: 1.2;
+}
+.number-text { font-size: 16px; text-anchor: middle; dominant-baseline: middle; font-weight: 700; }
+.number-hot { fill: #b52020; }
+.edge { stroke: #8b7a5b; stroke-width: 8; stroke-linecap: round; cursor: pointer; }
+.edge.road-me { stroke: #0d5f54; }
+.edge.road-opp { stroke: #a24c1f; }
+.intersection { fill: #fefefe; stroke: #383838; stroke-width: 1.5; cursor: pointer; }
+.intersection.settlement-me, .intersection.city-me { fill: #0d5f54; }
+.intersection.settlement-opp, .intersection.city-opp { fill: #a24c1f; }
+.robber { fill: #1b1b1b; opacity: 0.85; }
+.port-label { font-size: 10px; fill: #2f2f2f; }
+
+#turnTimer.warning { color: var(--warn); font-weight: 800; }
+.build-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .topbar { grid-template-columns: 1fr 1fr; }
+}
